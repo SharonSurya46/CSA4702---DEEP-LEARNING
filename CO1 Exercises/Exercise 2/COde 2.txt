@@ -1,0 +1,43 @@
+
+# Experiment 2: Covariance, Eigenvalues and Eigenvectors Analysis
+
+# Step 1: Import NumPy library
+import numpy as np
+
+# Step 2: Create a dataset
+X = np.array([
+    [2, 4, 6],
+    [3, 5, 7],
+    [4, 7, 8],
+    [5, 8, 10],
+    [6, 9, 12]
+], dtype=float)
+
+# Step 3: Calculate covariance matrix
+cov = np.cov(X, rowvar=False)
+
+# Step 4: Calculate correlation matrix
+corr = np.corrcoef(X, rowvar=False)
+
+# Step 5: Calculate eigenvalues and eigenvectors
+val, vec = np.linalg.eigh(cov)
+
+# Step 6: Sort eigenvalues in descending order
+idx = np.argsort(val)[::-1]
+
+val = val[idx]
+vec = vec[:, idx]
+
+# Step 7: Calculate explained variance
+explained_variance = val / val.sum()
+
+# Step 8: Display the results
+print("Covariance Matrix:\n", np.round(cov, 3))
+
+print("\nCorrelation Matrix:\n", np.round(corr, 3))
+
+print("\nEigenvalues:\n", np.round(val, 3))
+
+print("\nEigenvectors:\n", np.round(vec, 3))
+
+print("\nExplained Variance:\n", np.round(explained_variance, 3))

@@ -1,0 +1,28 @@
+
+# Experiment 4: Entropy, Cross-Entropy and KL Divergence
+
+# Step 1: Import required libraries
+import numpy as np
+from scipy.stats import entropy
+
+# Step 2: Define actual and predicted probability distributions
+p = np.array([0.7, 0.2, 0.1])
+q = np.array([0.6, 0.3, 0.1])
+
+# Step 3: Calculate Entropy
+H = entropy(p, base=2)
+
+# Step 4: Calculate Cross-Entropy
+CE = -np.sum(p * np.log2(q))
+
+# Step 5: Calculate KL Divergence
+KL = entropy(p, q, base=2)
+
+# Step 6: Calculate the difference
+difference = CE - H
+
+# Step 7: Display results
+print("Entropy:", round(H, 4))
+print("Cross-Entropy:", round(CE, 4))
+print("KL Divergence:", round(KL, 4))
+print("CE - H:", round(difference, 4))

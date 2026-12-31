@@ -1,0 +1,52 @@
+
+# Experiment 6: Gradient Descent, SGD, Momentum and Adam Comparison
+
+# Step 1: Import NumPy
+import numpy as np
+
+# Step 2: Define optimisation function
+def run(method, steps=100, lr=0.1):
+
+    # Initial values
+    x = 0.0
+    velocity = 0.0
+    m = 0.0
+    v = 0.0
+
+    # Step 3: Repeat optimisation
+    for t in range(1, steps + 1):
+
+        # Calculate gradient
+        g = 2 * (x - 3)
+
+        # Step 4: Apply Momentum
+        if method == "Momentum":
+            velocity = 0.9 * velocity + g
+            x -= lr * velocity
+
+        # Step 5: Apply Adam
+        elif method == "Adam":
+            m = 0.9 * m + 0.1 * g
+            v = 0.999 * v + 0.001 * g * g
+
+            x -= lr * (m / (1 - 0.9**t)) / (
+                np.sqrt(v / (1 - 0.999**t)) + 1e-8
+            )
+
+        # Step 6: Apply GD and SGD
+        else:
+            x -= lr * g
+
+    # Step 7: Calculate final loss
+    loss = (x - 3)**2
+
+    return x, loss
+
+
+# Step 8: Compare all optimisation algorithms
+for name in ["GD", "SGD", "Momentum", "Adam"]:
+
+    x, loss = run(name)
+
+    print(name, "x:", round(x, 4),
+          "loss:", round(loss, 8))

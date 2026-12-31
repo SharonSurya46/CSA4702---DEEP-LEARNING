@@ -1,0 +1,45 @@
+
+# Experiment 3: Probability Distributions and Bayes' Theorem
+
+# Step 1: Import NumPy library
+import numpy as np
+
+# Step 2: Set random seed
+np.random.seed(42)
+
+# Step 3: Generate normal distribution samples
+samples = np.random.normal(50, 10, 1000)
+
+# Step 4: Define probabilities
+prior = 0.01
+sensitivity = 0.95
+false_positive = 0.05
+
+# Step 5: Apply Bayes' Theorem
+posterior = (sensitivity * prior) / (
+    sensitivity * prior +
+    false_positive * (1 - prior)
+)
+
+# Step 6: Perform random simulation
+N = 200000
+
+# Generate disease cases
+disease = np.random.rand(N) < prior
+
+# Generate positive test results
+positive = np.where(
+    disease,
+    np.random.rand(N) < sensitivity,
+    np.random.rand(N) < false_positive
+)
+
+# Step 7: Calculate simulation result
+simulated_posterior = disease[positive].mean()
+
+# Step 8: Display results
+print("Sample Mean:", round(samples.mean(), 2))
+print("Sample SD:", round(samples.std(), 2))
+print("Bayes Posterior:", round(posterior, 4))
+print("Simulated Posterior:", round(simulated_posterior, 4))
+
